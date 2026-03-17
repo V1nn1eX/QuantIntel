@@ -1,0 +1,5 @@
+{
+  "name": "Quantum Trade Intelligence",
+  "description": "Enterprise-grade cryptocurrency quantitative analysis platform leveraging multi-source data orchestration, composite signal generation, and Gemini 2.5 Flash with Search Grounding for real-time market insights.",
+  "requestFramePermissions": []
+}
