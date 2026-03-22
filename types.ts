@@ -1,12 +1,14 @@
 
 
-export enum SignalAction {
-  STRONG_BUY = 'STRONG_BUY',
-  BUY = 'BUY',
-  HOLD = 'HOLD',
-  SELL = 'SELL',
-  STRONG_SELL = 'STRONG_SELL',
-}
+export const SignalAction = {
+  STRONG_BUY: 'STRONG_BUY',
+  BUY: 'BUY',
+  HOLD: 'HOLD',
+  SELL: 'SELL',
+  STRONG_SELL: 'STRONG_SELL',
+} as const;
+
+export type SignalAction = typeof SignalAction[keyof typeof SignalAction];
 
 export type SignalHorizon = 'TACTICAL' | 'STRATEGIC';
 
