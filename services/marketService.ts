@@ -137,7 +137,15 @@ export const fetchOrderBook = async (symbol: string): Promise<OrderBook | null> 
     } catch { return null; }
 };
 
+const mtfCache: Record<string, { data: any, timestamp: number }> = {};
+const MTF_CACHE_TTL = 30000; // 30 seconds
+
 export const fetchMTFData = async (symbol: string) => {
+    const now = Date.now();
+    if (mtfCache[symbol] && (now - mtfCache[symbol].timestamp) < MTF_CACHE_TTL) {
+        return mtfCache[symbol].data;
+    }
+
     const tfs: Timeframe[] = ['15m', '1h', '4h', '1d'];
     const results: any = {};
     const promises = tfs.map(tf => fetchCandles(symbol, tf, 100));
@@ -146,6 +154,8 @@ export const fetchMTFData = async (symbol: string) => {
         const res = data[i];
         results[tf] = res.status === 'fulfilled' ? res.value : [];
     });
+
+    mtfCache[symbol] = { data: results, timestamp: now };
     return results;
 };
 
