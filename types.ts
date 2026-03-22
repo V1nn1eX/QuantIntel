@@ -339,7 +339,6 @@ export interface SocialMetrics {
     dominance: number; 
 }
 
-// Fix NewsIntelligence definition to correctly use NewsItem[] for the context property
 export interface NewsIntelligence {
   breaking: NewsItem[]; 
   trending: NewsItem[]; 
