@@ -4,6 +4,39 @@ import { OrderBook, WhaleTrade } from '../types';
 type DepthCallback = (depth: OrderBook) => void;
 type TradeCallback = (trade: WhaleTrade) => void;
 
+/**
+ * Validates the structure of incoming Binance WebSocket messages.
+ */
+export class MessageValidator {
+  static isDepthMessage(data: any): boolean {
+    return (
+      data &&
+      Array.isArray(data.bids) &&
+      Array.isArray(data.asks) &&
+      typeof data.lastUpdateId === 'number'
+    );
+  }
+
+  static isTradeMessage(data: any): boolean {
+    return (
+      data &&
+      typeof data.a === 'number' && // Aggregate trade ID
+      typeof data.p === 'string' && // Price
+      typeof data.q === 'string' && // Quantity
+      typeof data.T === 'number' && // Trade time
+      typeof data.m === 'boolean'   // Is buyer maker
+    );
+  }
+
+  static isValidEnvelope(message: any): boolean {
+    return (
+      message &&
+      typeof message.stream === 'string' &&
+      message.data !== undefined
+    );
+  }
+}
+
 export class BinanceWebSocket {
   private ws: WebSocket | null = null;
   private symbol: string = '';
@@ -33,13 +66,27 @@ export class BinanceWebSocket {
     this.ws.onmessage = (event) => {
       try {
         const message = JSON.parse(event.data);
+
+        if (!MessageValidator.isValidEnvelope(message)) {
+          console.warn('Invalid WS message envelope received');
+          return;
+        }
+
         const stream = message.stream;
         const data = message.data;
 
         if (stream.includes('depth20')) {
-          this.handleDepth(data);
+          if (MessageValidator.isDepthMessage(data)) {
+            this.handleDepth(data);
+          } else {
+            console.warn('Invalid Depth message data received');
+          }
         } else if (stream.includes('aggTrade')) {
-          this.handleTrade(data);
+          if (MessageValidator.isTradeMessage(data)) {
+            this.handleTrade(data);
+          } else {
+            console.warn('Invalid Trade message data received');
+          }
         }
       } catch (e) {
         // Silent fail on parse error
