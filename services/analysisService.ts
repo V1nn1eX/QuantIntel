@@ -1,7 +1,8 @@
-import { SignalAction, SignalResult, AlternativeData, Candle, MicrostructureMetrics, Timeframe, MTFResult, QuantMetrics, PivotPoints, SessionMetrics, MacroMetrics, CandlePattern, WhaleTrade, WhaleMetrics, VolatilityProfile, SignalHorizon, RiskMetrics, PerformanceMetrics, NewsIntelligence, ExchangeTicker, DerivativesMetrics, CVDPoint, LiquidationMetrics, HeatmapLevel, KalmanState, PriceProjection, FootprintData, FootprintBucket, HMMState, OrderBook } from '../types';
-import { THRESHOLDS } from '../constants';
+import { SignalAction } from '../types.ts';
+import type { SignalResult, AlternativeData, Candle, MicrostructureMetrics, Timeframe, MTFResult, QuantMetrics, PivotPoints, SessionMetrics, MacroMetrics, CandlePattern, WhaleTrade, WhaleMetrics, VolatilityProfile, SignalHorizon, RiskMetrics, PerformanceMetrics, NewsIntelligence, ExchangeTicker, DerivativesMetrics, CVDPoint, LiquidationMetrics, HeatmapLevel, KalmanState, PriceProjection, FootprintData, FootprintBucket, HMMState, OrderBook } from '../types.ts';
+import { THRESHOLDS } from '../constants.ts';
 
-const getStandardDeviation = (data: number[]): number => {
+export const getStandardDeviation = (data: number[]): number => {
   const n = data.length;
   if (n === 0) return 0;
   let sum = 0;
